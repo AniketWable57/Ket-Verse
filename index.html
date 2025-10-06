@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ket-Verse | Information Technology & Consultancy Services</title>
+    <meta name="description" content="Ket-Verse provides deep consultancy services to global enterprises, focusing on agile cloud architecture, robust security frameworks, and AI-driven efficiency.">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" as="style">
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="preload" href="css/animations.css" as="style">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner">
+            <div class="spinner-circle"></div>
+            <p class="loading-text">Initializing Ket-Verse</p>
+        </div>
+    </div>
+
+    <!-- Fixed Navigation Bar -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="nav-content">
+                <!-- Logo -->
+                <a href="#home" class="logo">
+                    Ket-Verse<span class="logo-dot">.</span>
+                </a>
+                
+                <!-- Desktop Nav Links -->
+                <div class="desktop-nav">
+                    <a href="#home" class="nav-link active" data-nav="home">Home</a>
+                    <a href="#services" class="nav-link" data-nav="services">What We Do</a>
+                    <a href="#about" class="nav-link" data-nav="about">Who We Are</a>
+                    <a href="#news" class="nav-link" data-nav="news">News Room</a>
+                    <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
+                    <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-toggle" class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="mobile-menu">
+        <div class="mobile-menu-content">
+            <a href="#home" class="mobile-nav-link active" data-nav="home">Home</a>
+            <a href="#services" class="mobile-nav-link" data-nav="services">What We Do</a>
+            <a href="#about" class="mobile-nav-link" data-nav="about">Who We Are</a>
+            <a href="#news" class="mobile-nav-link" data-nav="news">News Room</a>
+            <a href="#projects" class="mobile-nav-link" data-nav="projects">Projects</a>
+            <a href="#contact" class="mobile-nav-link" data-nav="contact">Contact</a>
+        </div>
+    </div>
+
+    <!-- Progress Indicator -->
+    <div class="progress-indicator">
+        <div class="progress-bar"></div>
+    </div>
+
+    <!-- Main Scroll Container -->
+    <main id="scroll-container" class="scroll-container">
+        <!-- Section 1: HOME PAGE -->
+        <section id="home" class="full-page-section hero-section" data-nav="home">
+            <div class="matrix-bg" id="matrix-bg"></div>
+            
+            <div class="container">
+                <div class="hero-content">
+                    <p class="hero-subtitle anim-slide-up" data-delay="0.1">
+                        IT Transformation | Data Intelligence | Cloud Scaling
+                    </p>
+                    <h1 class="hero-title anim-slide-up" data-delay="0.3">
+                        Engineering the Next-Gen
+                        <span class="hero-accent">Digital Core.</span>
+                    </h1>
+                    <p class="hero-description anim-slide-up" data-delay="0.5">
+                        Ket-Verse provides deep consultancy services to global enterprises, focusing on agile cloud architecture, robust security frameworks, and AI-driven efficiency.
+                    </p>
+                    <div class="hero-actions anim-slide-up" data-delay="0.7">
+                        <a href="#services" class="btn btn-primary">Our Capabilities &rarr;</a>
+                        <a href="#contact" class="btn btn-secondary">Contact Sales</a>
+                    </div>
+                </div>
+
+                <!-- Metrics Component -->
+                <div class="metrics-grid">
+                    <div class="metric-item anim-slide-up" data-delay="0.9">
+                        <p class="metric-value">400+</p>
+                        <p class="metric-label">Successful Projects</p>
+                    </div>
+                    <div class="metric-item anim-slide-up" data-delay="1.1">
+                        <p class="metric-value">$5B</p>
+                        <p class="metric-label">Client Revenue Generated</p>
+                    </div>
+                    <div class="metric-item anim-slide-up" data-delay="1.3">
+                        <p class="metric-value">98%</p>
+                        <p class="metric-label">Client Retention Rate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: SERVICES -->
+        <section id="services" class="full-page-section services-section" data-nav="services">
+            <div class="container">
+                <h2 class="section-title anim-slide-up">Our Core Competencies</h2>
+                <p class="section-subtitle anim-slide-up" data-delay="0.2">
+                    We deploy specialized teams and proprietary frameworks to solve tomorrow's problems today.
+                </p>
+                
+                <div class="services-grid">
+                    <div class="service-card anim-slide-up" data-delay="0.4">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M17 5l-2.67 5.33-5.33 2.67 5.33 2.67L17 19"></path>
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Digital & Cloud</h3>
+                        <p class="service-description">Multi-cloud adoption, DevOps acceleration, and serverless infrastructure design for peak efficiency.</p>
+                    </div>
+                    
+                    <div class="service-card anim-slide-up" data-delay="0.6">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v7"></path>
+                                <path d="M7 11h.01"></path>
+                                <path d="M11 11h.01"></path>
+                                <path d="M15 11h.01"></path>
+                                <rect x="2" y="15" width="20" height="4" rx="2"></rect>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Cyber Resilience</h3>
+                        <p class="service-description">Advanced threat intelligence, compliance management, and building secure, zero-trust enterprise boundaries.</p>
+                    </div>
+                    
+                    <div class="service-card anim-slide-up" data-delay="0.8">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 3a7 7 0 0 0-7 7c0 5.52 4.48 10 10 10a7 7 0 0 0 0-14z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">AI & Analytics</h3>
+                        <p class="service-description">Developing bespoke AI/ML models and data lakes to unlock deep business insights and competitive advantage.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: ABOUT -->
+        <section id="about" class="full-page-section about-section" data-nav="about">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-content">
+                        <span class="section-badge anim-slide-up">Our Philosophy</span>
+                        <h2 class="section-title anim-slide-up" data-delay="0.2">
+                            Driven by People,
+                            <span class="text-accent">Powered by Intellect.</span>
+                        </h2>
+                        
+                        <p class="about-description anim-slide-up" data-delay="0.4">
+                            We believe that technology is only as good as the minds behind it. Our global workforce is composed of subject matter experts dedicated to ethical practice and relentless client focus.
+                        </p>
+
+                        <div class="value-card anim-slide-up" data-delay="0.6">
+                            <p class="value-title">Core Value: The Infinity Loop</p>
+                            <p class="value-description">Constant learning, iterative improvement, and continuous delivery define our commitment to your success.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="about-metrics">
+                        <div class="metric-card anim-slide-up" data-delay="0.8">
+                            <h3 class="metric-card-value">30K+</h3>
+                            <p class="metric-card-label">Global Employees</p>
+                        </div>
+                        <div class="metric-card anim-slide-up" data-delay="1.0">
+                            <h3 class="metric-card-value">15</h3>
+                            <p class="metric-card-label">Delivery Centers</p>
+                        </div>
+                        <div class="metric-card-wide anim-slide-up" data-delay="1.2">
+                            <h3 class="metric-card-title">Leadership</h3>
+                            <p class="metric-card-description">Meet the architects driving our vision. <a href="#" class="metric-link">View Bios &rarr;</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: NEWS -->
+        <section id="news" class="full-page-section news-section" data-nav="news">
+            <div class="container">
+                <h2 class="section-title anim-slide-up">Insights & Thought Leadership</h2>
+                <p class="section-subtitle anim-slide-up" data-delay="0.2">
+                    Stay ahead of the curve with our latest research, white papers, and industry perspectives.
+                </p>
+
+                <div class="news-grid">
+                    <a href="#" class="featured-article anim-slide-up" data-delay="0.4">
+                        <span class="article-badge">
+                            <span class="pulsing-dot"></span>
+                            Featured Research
+                        </span>
+                        <h3 class="article-title">The Quantum Leap: Preparing Enterprise Networks for Post-2030 Computing</h3>
+                        <p class="article-description">A 50-page deep-dive into cryptographic shifts and future-proofing data security models.</p>
+                        <span class="article-link">Read Full Paper &rarr;</span>
+                    </a>
+                    
+                    <a href="#" class="news-item anim-slide-up" data-delay="0.6">
+                        <span class="news-date">Oct 25, 2025</span>
+                        <h3 class="news-title">Ket-Verse joins the Global AI Ethics Council</h3>
+                        <p class="news-description">Our commitment to responsible AI deployment is now ratified on an international stage.</p>
+                        <span class="news-link">View Press Release &rarr;</span>
+                    </a>
+                </div>
+
+                <div class="text-center anim-slide-up" data-delay="0.8">
+                    <a href="#" class="btn btn-outline">Explore All News & Insights</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: PROJECTS -->
+        <section id="projects" class="full-page-section projects-section" data-nav="projects">
+            <div class="container">
+                <h2 class="section-title anim-slide-up">Our Proven Track Record</h2>
+                <p class="section-subtitle anim-slide-up" data-delay="0.2">
+                    Select case studies that demonstrate our impact across finance, healthcare, and manufacturing.
+                </p>
+
+                <div class="projects-grid">
+                    <div class="project-card anim-slide-up" data-delay="0.4" data-depth="0.2">
+                        <span class="project-category">Case Study: Finance</span>
+                        <h3 class="project-title">Tier-1 Bank DevOps Overhaul</h3>
+                        <p class="project-description">Implemented an automated CI/CD pipeline, cutting deployment cycles from weeks to hours, achieving 40% faster time-to-market.</p>
+                    </div>
+                    
+                    <div class="project-card anim-slide-up" data-delay="0.6" data-depth="0.4">
+                        <span class="project-category">Case Study: Healthcare</span>
+                        <h3 class="project-title">HIPAA-Compliant Data Lake</h3>
+                        <p class="project-description">Built a scalable, secure data platform for medical records analytics, enhancing patient care predictive capabilities.</p>
+                    </div>
+                    
+                    <div class="project-card anim-slide-up" data-delay="0.8" data-depth="0.6">
+                        <span class="project-category">Case Study: Manufacturing</span>
+                        <h3 class="project-title">Global ERP Modernization</h3>
+                        <p class="project-description">Managed the full transition of legacy ERP systems to a modular, cloud-native solution across 12 countries.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: CONTACT -->
+        <section id="contact" class="full-page-section contact-section" data-nav="contact">
+            <div class="container">
+                <h2 class="section-title anim-slide-up">Connect with Our Experts</h2>
+                <p class="section-subtitle anim-slide-up" data-delay="0.2">
+                    Initiate a conversation about your digital transformation journey. We are available 24/7.
+                </p>
+
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="contact-item anim-slide-up" data-delay="0.4">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                </svg>
+                            </div>
+                            <h3 class="contact-title">General Inquiry</h3>
+                            <p class="contact-description">For questions about partnerships and services.</p>
+                            <a href="mailto:info@ket-verse.com" class="contact-link">info@ket-verse.com</a>
+                        </div>
+
+                        <div class="contact-item anim-slide-up" data-delay="0.6">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="   currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 3.08 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="contact-title">Global Sales Hotline</h3>
+                            <p class="contact-description">Connect with an account executive instantly.</p>
+                            <a href="tel:+1-800-KETVERSE" class="contact-link">+91 7304767697 </a>
+                        </div>
+                        
+                        <div class="contact-item anim-slide-up" data-delay="0.8">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <h3 class="contact-title">Global Headquarters</h3>
+                            <p class="contact-description">Ket-Verse Tower, Baramati City<br>Pune, pin 413102</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-container">
+                        <form class="contact-form" id="contact-form">
+                            <div class="form-row">
+                                <div class="form-group anim-slide-up" data-delay="1.0">
+                                    <label for="name" class="form-label">Full Name</label>
+                                    <input type="text" id="name" name="name" placeholder="Your Name" class="form-input" required>
+                                </div>
+                                <div class="form-group anim-slide-up" data-delay="1.2">
+                                    <label for="email" class="form-label">Work Email</label>
+                                    <input type="email" id="email" name="email" placeholder="name@company.com" class="form-input" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group anim-slide-up" data-delay="1.4">
+                                <label for="company" class="form-label">Company Name</label>
+                                <input type="text" id="company" name="company" placeholder="Your Organization" class="form-input" required>
+                            </div>
+
+                            <div class="form-group anim-slide-up" data-delay="1.6">
+                                <label for="message" class="form-label">What can we help you achieve?</label>
+                                <textarea id="message" name="message" rows="4" placeholder="Describe your challenge or project goals..." class="form-textarea" required></textarea>
+                            </div>
+
+                            <div class="form-submit anim-slide-up" data-delay="1.8">
+                                <button type="submit" class="btn btn-submit">
+                                    Send Transformation Request &rarr;
+                                </button>
+                                <div id="form-message" class="form-message"></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <footer class="footer">
+                    <p class="footer-text">
+                        &copy; 2025 Ket-Verse Global Consulting. All rights reserved. | 
+                        <a href="#" class="footer-link">Privacy Policy</a>
+                    </p>
+                </footer>
+            </div>
+        </section>
+    </main>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="js/animations.js"></script>
+    <script src="js/scroll-handler.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

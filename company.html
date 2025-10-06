@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ket-Verse | Information Technology & Consultancy Services</title>
+    <!-- Load Inter font and Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Configure Tailwind for custom styles and Inter font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ket-dark': '#0d0f19',      // Primary Deep Indigo Background
+                        'ket-accent': '#00caff',    // Electric Sky Blue Accent
+                        'ket-secondary': '#ff4b6d', // Vibrant Magenta/Red for contrast
+                        'ket-text': '#b3b8c7',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    keyframes: {
+                        'fade-in-up': {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        'pulsing-dot': {
+                            '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
+                            '50%': { opacity: '1', transform: 'scale(1.1)' },
+                        },
+                        'matrix-scan': {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(100%)' },
+                        },
+                        'tilt-grow': {
+                            '0%': { transform: 'rotateX(0deg) scale(1)' },
+                            '100%': { transform: 'rotateX(5deg) scale(1.02)' },
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fade-in-up 0.8s ease-out forwards',
+                        'pulsing-dot': 'pulsing-dot 2s infinite ease-in-out',
+                        'matrix-scan': 'matrix-scan 1.5s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for advanced effects and scroll snapping -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0f19;
+            color: white;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Advanced Scrolling 1: Full-Screen Snapping --- */
+        .full-page-section {
+            width: 100vw;
+            height: 100vh; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+            scroll-snap-align: start; /* Custom scroll behavior */
+            transition: background-color 0.5s ease;
+        }
+
+        #scroll-container {
+            scroll-snap-type: y mandatory;
+            height: 100vh;
+            overflow-y: scroll;
+        }
+        
+        /* Advanced Animation 1: Component Entrance (controlled by JS) */
+        .anim-slide-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .anim-slide-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Smart Header Hiding Styles --- */
+        /* Apply smooth transition to the header */
+        header {
+            transition: transform 0.3s ease-in-out;
+        }
+        /* Class to hide the header by pushing it up by its height (64px) */
+        .header-hidden {
+            transform: translateY(-64px); 
+        }
+
+        /* Advanced Animation 2: Glitch/Matrix Effect for Hero background */
+        .matrix-bg {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            opacity: 0.03;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .matrix-line {
+            position: absolute;
+            width: 1px;
+            height: 200%; /* Longer than container */
+            background: linear-gradient(to bottom, transparent, #00caff);
+            animation: matrix-scan 1.5s linear infinite;
+        }
+
+        /* Advanced Animation 4: 3D Parallax Tilt Card (Who We Are) */
+        .parallax-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .parallax-card:hover {
+            transform: rotateX(5deg) rotateY(-5deg) scale(1.03);
+            box-shadow: 0 10px 40px rgba(0, 202, 255, 0.4);
+        }
+        
+        /* Advanced Animation 5: Scroll Depth for Text (controlled by JS) */
+        .parallax-text {
+            will-change: transform;
+            transition: transform 0.1s linear;
+        }
+        
+        /* Mobile Menu Styles */
+        #mobile-menu {
+            position: fixed;
+            top: 64px; /* Below the header */
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #0d0f19;
+            z-index: 49; /* Below the header, above sections */
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+        #mobile-menu.open {
+            transform: translateX(0);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Fixed Navigation Bar Component -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-ket-dark bg-opacity-80 backdrop-blur-md shadow-lg border-b border-ket-accent/20">
+        <nav class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#home" class="text-3xl font-black text-ket-accent hover:text-white transition duration-300">Ket-Verse<span class="text-ket-secondary">.</span></a>
+                
+                <!-- Desktop Nav Links -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-white hover:text-ket-accent transition duration-300 font-medium">Home</a>
+                    <a href="#services" class="nav-link text-white hover:text-ket-accent transition duration-300 font-medium">What We Do</a>
+                    <a href="#about" class="nav-link text-white hover:text-ket-accent transition duration-300 font-medium">Who We Are</a>
+                    <a href="#news" class="nav-link text-white hover:text-ket-accent transition duration-300 font-medium">News Room</a>
+                    <a href="#projects" class="nav-link text-white hover:text-ket-accent transition duration-300 font-medium">Projects</a>
+                    <a href="#contact" class="nav-link text-white hover:text-ket-accent transition duration-300 font-medium">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-toggle" class="md:hidden p-2 text-white hover:text-ket-accent transition duration-300">
+                    <!-- Hamburger Icon -->
+                    <svg id="menu-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <!-- Close Icon (Hidden by default) -->
+                    <svg id="menu-icon-close" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu Overlay (Hidden by default) -->
+    <div id="mobile-menu" class="p-8">
+        <div class="flex flex-col space-y-6 pt-8">
+            <a href="#home" class="mobile-nav-link text-3xl font-bold text-white hover:text-ket-accent transition duration-300">Home</a>
+            <a href="#services" class="mobile-nav-link text-3xl font-bold text-white hover:text-ket-accent transition duration-300">What We Do</a>
+            <a href="#about" class="mobile-nav-link text-3xl font-bold text-white hover:text-ket-accent transition duration-300">Who We Are</a>
+            <a href="#news" class="mobile-nav-link text-3xl font-bold text-white hover:text-ket-accent transition duration-300">News Room</a>
+            <a href="#projects" class="mobile-nav-link text-3xl font-bold text-white hover:text-ket-accent transition duration-300">Projects</a>
+            <a href="#contact" class="mobile-nav-link text-3xl font-bold text-ket-accent hover:text-white transition duration-300">Contact</a>
+        </div>
+    </div>
+
+    <!-- Main Scroll Container -->
+    <main id="scroll-container" class="relative">
+
+        <!-- Section 1: HOME PAGE -->
+        <section id="home" data-nav-id="home" class="full-page-section bg-ket-dark">
+            <!-- Advanced Animation 2: Matrix Background -->
+            <div class="matrix-bg">
+                <!-- Generate 50 vertical lines for the effect -->
+                <script>
+                    document.addEventListener('DOMContentLoaded', () => {
+                        const matrixBg = document.querySelector('.matrix-bg');
+                        // Ensure this script block only runs once on load for the first section
+                        if (matrixBg && matrixBg.children.length === 0) {
+                            for (let i = 0; i < 50; i++) {
+                                const line = document.createElement('div');
+                                line.className = 'matrix-line';
+                                line.style.left = `${Math.random() * 100}%`;
+                                line.style.animationDelay = `${Math.random() * 2}s`;
+                                line.style.opacity = `${0.05 + Math.random() * 0.1}`;
+                                matrixBg.appendChild(line);
+                            }
+                        }
+                    });
+                </script>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-8 text-center relative z-10">
+                <!-- Hero Component -->
+                <div class="mb-16">
+                    <p class="text-xl md:text-2xl text-ket-accent font-medium mb-4 anim-slide-up" style="animation-delay: 0.1s;">IT Transformation | Data Intelligence | Cloud Scaling</p>
+                    <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold leading-none tracking-tighter text-white anim-slide-up" style="animation-delay: 0.3s;">
+                        Engineering the Next-Gen
+                        <span class="block text-ket-accent">Digital Core.</span>
+                    </h1>
+                    <p class="mt-8 text-lg md:text-xl max-w-4xl mx-auto text-ket-text anim-slide-up" style="animation-delay: 0.5s;">
+                        Ket-Verse provides deep consultancy services to global enterprises, focusing on agile cloud architecture, robust security frameworks, and AI-driven efficiency.
+                    </p>
+                    <div class="mt-10 anim-slide-up" style="animation-delay: 0.7s;">
+                        <a href="#services" class="bg-ket-accent text-ket-dark font-bold py-3 px-8 rounded-full shadow-lg hover:bg-white transition duration-300 transform hover:scale-105 inline-block text-lg mr-4">Our Capabilities &rarr;</a>
+                        <a href="#contact" class="border border-ket-text text-ket-text font-semibold py-3 px-8 rounded-full hover:border-ket-accent hover:text-ket-accent transition duration-300 inline-block text-lg">Contact Sales</a>
+                    </div>
+                </div>
+
+                <!-- Metrics Component (Like Infosys/TCS) -->
+                <div class="grid grid-cols-3 gap-8 pt-16 border-t border-ket-accent/10">
+                    <div class="anim-slide-up" style="animation-delay: 0.9s;">
+                        <p class="text-4xl lg:text-5xl font-extrabold text-ket-secondary">400+</p>
+                        <p class="text-md text-ket-text mt-2">Successful Projects</p>
+                    </div>
+                    <div class="anim-slide-up" style="animation-delay: 1.1s;">
+                        <p class="text-4xl lg:text-5xl font-extrabold text-ket-secondary">$5B</p>
+                        <p class="text-md text-ket-text mt-2">Client Revenue Generated</p>
+                    </div>
+                    <div class="anim-slide-up" style="animation-delay: 1.3s;">
+                        <p class="text-4xl lg:text-5xl font-extrabold text-ket-secondary">98%</p>
+                        <p class="text-md text-ket-text mt-2">Client Retention Rate</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 2: WHAT WE DO (Services Component) -->
+        <section id="services" data-nav-id="services" class="full-page-section bg-gray-900">
+            <div class="max-w-7xl mx-auto px-8 relative z-10">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-center text-ket-accent anim-slide-up">Our Core Competencies</h2>
+                <p class="text-xl text-center text-ket-text mb-16 max-w-3xl mx-auto anim-slide-up" style="animation-delay: 0.2s;">
+                    We deploy specialized teams and proprietary frameworks to solve tomorrow's problems today.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Advanced Animation 3: Hover Glow/Lift Cards -->
+                    <div class="p-8 bg-ket-dark rounded-xl shadow-2xl border border-ket-dark hover:border-ket-accent/50 transition duration-500 transform hover:translate-y-[-10px] anim-slide-up" style="animation-delay: 0.4s;">
+                        <div class="text-5xl text-ket-accent mb-4">
+                            <!-- SVG for Cloud -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5l-2.67 5.33-5.33 2.67 5.33 2.67L17 19"></path><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3 text-white">Digital & Cloud</h3>
+                        <p class="text-ket-text">Multi-cloud adoption, DevOps acceleration, and serverless infrastructure design for peak efficiency.</p>
+                    </div>
+                    
+                    <div class="p-8 bg-ket-dark rounded-xl shadow-2xl border border-ket-accent/50 transition duration-500 transform hover:translate-y-[-10px] anim-slide-up" style="animation-delay: 0.6s;">
+                        <div class="text-5xl text-ket-accent mb-4">
+                            <!-- SVG for Security -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v7"></path><path d="M7 11h.01"></path><path d="M11 11h.01"></path><path d="M15 11h.01"></path><rect x="2" y="15" width="20" height="4" rx="2"></rect></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3 text-white">Cyber Resilience</h3>
+                        <p class="text-ket-text">Advanced threat intelligence, compliance management, and building secure, zero-trust enterprise boundaries.</p>
+                    </div>
+                    
+                    <div class="p-8 bg-ket-dark rounded-xl shadow-2xl border border-ket-accent/50 transition duration-500 transform hover:translate-y-[-10px] anim-slide-up" style="animation-delay: 0.8s;">
+                        <div class="text-5xl text-ket-accent mb-4">
+                            <!-- SVG for AI/Data -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 3a7 7 0 0 0-7 7c0 5.52 4.48 10 10 10a7 7 0 0 0 0-14z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3 text-white">AI & Analytics</h3>
+                        <p class="text-ket-text">Developing bespoke AI/ML models and data lakes to unlock deep business insights and competitive advantage.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: WHO WE ARE (Values & Team Component) -->
+        <section id="about" data-nav-id="about" class="full-page-section bg-ket-dark">
+            <div class="max-w-7xl mx-auto px-8 relative z-10 grid md:grid-cols-2 gap-16 items-center">
+                <!-- Text Content -->
+                <div class="text-left">
+                    <span class="text-lg uppercase font-semibold text-ket-secondary anim-slide-up">Our Philosophy</span>
+                    <h2 class="text-5xl font-bold mt-2 mb-6 text-white anim-slide-up" style="animation-delay: 0.2s;">
+                        Driven by People,
+                        <span class="block text-ket-accent">Powered by Intellect.</span>
+                    </h2>
+                    
+                    <p class="text-lg text-ket-text mb-8 anim-slide-up" style="animation-delay: 0.4s;">
+                        We believe that technology is only as good as the minds behind it. Our global workforce is composed of subject matter experts dedicated to ethical practice and relentless client focus. We don't just consult; we integrate and deliver measurable results.
+                    </p>
+
+                    <!-- Advanced Animation 4: 3D Parallax Tilt Card (for values) -->
+                    <div class="parallax-card bg-gray-800 p-6 rounded-lg shadow-xl border-t-4 border-ket-accent anim-slide-up" style="animation-delay: 0.6s;">
+                         <p class="text-xl font-bold text-ket-accent">Core Value: The Infinity Loop</p>
+                         <p class="text-ket-text mt-1">Constant learning, iterative improvement, and continuous delivery define our commitment to your success.</p>
+                    </div>
+                </div>
+                
+                <!-- Visual / Team Metrics -->
+                <div class="grid grid-cols-2 gap-8">
+                    <div class="bg-gray-800 p-6 rounded-xl anim-slide-up" style="animation-delay: 0.8s;">
+                        <h3 class="text-5xl font-extrabold text-ket-secondary">30K+</h3>
+                        <p class="text-ket-text mt-2">Global Employees</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-xl anim-slide-up" style="animation-delay: 1.0s;">
+                        <h3 class="text-5xl font-extrabold text-ket-secondary">15</h3>
+                        <p class="text-ket-text mt-2">Delivery Centers</p>
+                    </div>
+                    <div class="col-span-2 bg-gray-800 p-6 rounded-xl anim-slide-up" style="animation-delay: 1.2s;">
+                        <h3 class="text-2xl font-bold text-ket-accent">Leadership</h3>
+                        <p class="text-ket-text mt-1">Meet the architects driving our vision. <a href="#" class="text-white hover:text-ket-accent underline">View Bios &rarr;</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: NEWS ROOM (Content/Article Component) -->
+        <section id="news" data-nav-id="news" class="full-page-section bg-gray-900">
+            <div class="max-w-7xl mx-auto px-8 py-20 relative z-10">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-center text-white anim-slide-up">Insights & Thought Leadership</h2>
+                <p class="text-xl text-center text-ket-text mb-16 max-w-3xl mx-auto anim-slide-up" style="animation-delay: 0.2s;">
+                    Stay ahead of the curve with our latest research, white papers, and industry perspectives.
+                </p>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Featured Article -->
+                    <a href="#" class="md:col-span-2 p-8 rounded-xl bg-ket-dark border border-ket-accent/20 hover:border-ket-accent transition duration-300 anim-slide-up" style="animation-delay: 0.4s;">
+                        <p class="text-xs text-ket-secondary uppercase font-semibold mb-2 flex items-center">
+                            <span class="inline-block w-2 h-2 bg-ket-accent rounded-full mr-2 animate-pulsing-dot"></span> Featured Research
+                        </p>
+                        <h3 class="text-3xl font-bold text-white mb-3">The Quantum Leap: Preparing Enterprise Networks for Post-2030 Computing</h3>
+                        <p class="text-ket-text">A 50-page deep-dive into cryptographic shifts and future-proofing data security models.</p>
+                        <span class="mt-4 inline-block text-ket-accent font-semibold">Read Full Paper &rarr;</span>
+                    </a>
+                    
+                    <!-- Latest Update -->
+                    <a href="#" class="p-8 rounded-xl bg-gray-800 border border-gray-700 hover:border-ket-secondary transition duration-300 anim-slide-up" style="animation-delay: 0.6s;">
+                        <p class="text-xs text-ket-text uppercase font-semibold mb-2">Oct 25, 2025</p>
+                        <h3 class="text-xl font-bold text-white mb-3">Ket-Verse joins the Global AI Ethics Council</h3>
+                        <p class="text-ket-text">Our commitment to responsible AI deployment is now ratified on an international stage.</p>
+                        <span class="mt-4 inline-block text-ket-secondary font-semibold">View Press Release &rarr;</span>
+                    </a>
+                </div>
+
+                <div class="text-center mt-12 anim-slide-up" style="animation-delay: 0.8s;">
+                    <a href="#" class="border border-ket-accent text-ket-accent hover:bg-ket-accent hover:text-ket-dark py-3 px-8 rounded-full font-medium transition duration-300">Explore All News & Insights</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: PROJECTS (Case Study Component) -->
+        <section id="projects" data-nav-id="projects" class="full-page-section bg-ket-dark">
+            <div class="max-w-7xl mx-auto px-8 py-20 relative z-10">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-center text-ket-accent anim-slide-up">Our Proven Track Record</h2>
+                <p class="text-xl text-center text-ket-text mb-16 max-w-3xl mx-auto anim-slide-up" style="animation-delay: 0.2s;">
+                    Select case studies that demonstrate our impact across finance, healthcare, and manufacturing.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Advanced Animation 5: Scroll Depth for Text/Card (controlled by JS) -->
+                    <div class="project-card bg-gray-900 rounded-xl overflow-hidden shadow-2xl border border-ket-dark hover:border-ket-secondary transition duration-300 anim-slide-up parallax-text" data-depth="0.2" style="animation-delay: 0.4s;">
+                        <div class="p-6">
+                            <span class="text-sm font-semibold text-ket-secondary">Case Study: Finance</span>
+                            <h3 class="text-2xl font-bold text-white mt-2 mb-2">Tier-1 Bank DevOps Overhaul</h3>
+                            <p class="text-ket-text">Implemented an automated CI/CD pipeline, cutting deployment cycles from weeks to hours, achieving 40% faster time-to-market.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card bg-gray-900 rounded-xl overflow-hidden shadow-2xl border border-ket-dark hover:border-ket-secondary transition duration-300 anim-slide-up parallax-text" data-depth="0.4" style="animation-delay: 0.6s;">
+                        <div class="p-6">
+                            <span class="text-sm font-semibold text-ket-secondary">Case Study: Healthcare</span>
+                            <h3 class="text-2xl font-bold text-white mt-2 mb-2">HIPAA-Compliant Data Lake</h3>
+                            <p class="text-ket-text">Built a scalable, secure data platform for medical records analytics, enhancing patient care predictive capabilities.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card bg-gray-900 rounded-xl overflow-hidden shadow-2xl border border-ket-dark hover:border-ket-secondary transition duration-300 anim-slide-up parallax-text" data-depth="0.6" style="animation-delay: 0.8s;">
+                        <div class="p-6">
+                            <span class="text-sm font-semibold text-ket-secondary">Case Study: Manufacturing</span>
+                            <h3 class="text-2xl font-bold text-white mt-2 mb-2">Global ERP Modernization</h3>
+                            <p class="text-ket-text">Managed the full transition of legacy ERP systems to a modular, cloud-native solution across 12 countries.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: CONTACT PAGE -->
+        <section id="contact" data-nav-id="contact" class="full-page-section bg-gray-900">
+            <div class="max-w-7xl mx-auto px-8 relative z-10 w-full py-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-center text-ket-accent anim-slide-up">Connect with Our Experts</h2>
+                <p class="text-xl text-center text-ket-text mb-16 max-w-3xl mx-auto anim-slide-up" style="animation-delay: 0.2s;">
+                    Initiate a conversation about your digital transformation journey. We are available 24/7.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 bg-ket-dark rounded-xl p-8 lg:p-12 shadow-3xl border border-ket-accent/20">
+                    
+                    <!-- Left Column: Contact Details (Stacks on Mobile) -->
+                    <div class="lg:col-span-1 space-y-8">
+                        <div class="anim-slide-up" style="animation-delay: 0.4s;">
+                            <h3 class="text-2xl font-bold text-white flex items-center mb-2">
+                                <!-- SVG for Email -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-ket-accent mr-3"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                                General Inquiry
+                            </h3>
+                            <p class="text-ket-text">For questions about partnerships and services.</p>
+                            <a href="mailto:info@ket-verse.com" class="text-ket-accent font-semibold hover:underline">info@ket-verse.com</a>
+                        </div>
+
+                        <div class="anim-slide-up" style="animation-delay: 0.6s;">
+                            <h3 class="text-2xl font-bold text-white flex items-center mb-2">
+                                <!-- SVG for Phone -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-ket-accent mr-3"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 3.08 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                Global Sales Hotline
+                            </h3>
+                            <p class="text-ket-text">Connect with an account executive instantly.</p>
+                            <a href="tel:+1-800-KETVERSE" class="text-ket-accent font-semibold hover:underline">+1 (800) KET-VERSE</a>
+                        </div>
+                        
+                        <div class="anim-slide-up" style="animation-delay: 0.8s;">
+                            <h3 class="text-2xl font-bold text-white flex items-center mb-2">
+                                <!-- SVG for Location -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-ket-accent mr-3"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                Global Headquarters
+                            </h3>
+                            <p class="text-ket-text">Ket-Verse Tower, Digital City<br>San Francisco, CA 94105</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Contact Form (Full width on Mobile) -->
+                    <div class="lg:col-span-2">
+                        <form class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="anim-slide-up" style="animation-delay: 1.0s;">
+                                    <label for="name" class="block text-sm font-medium text-ket-text mb-2">Full Name</label>
+                                    <input type="text" id="name" name="name" placeholder="Your Name"
+                                        class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:border-ket-accent focus:ring-1 focus:ring-ket-accent outline-none transition duration-200">
+                                </div>
+                                <div class="anim-slide-up" style="animation-delay: 1.2s;">
+                                    <label for="email" class="block text-sm font-medium text-ket-text mb-2">Work Email</label>
+                                    <input type="email" id="email" name="email" placeholder="name@company.com"
+                                        class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:border-ket-accent focus:ring-1 focus:ring-ket-accent outline-none transition duration-200">
+                                </div>
+                            </div>
+
+                            <div class="anim-slide-up" style="animation-delay: 1.4s;">
+                                <label for="company" class="block text-sm font-medium text-ket-text mb-2">Company Name</label>
+                                <input type="text" id="company" name="company" placeholder="Your Organization"
+                                    class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:border-ket-accent focus:ring-1 focus:ring-ket-accent outline-none transition duration-200">
+                            </div>
+
+                            <div class="anim-slide-up" style="animation-delay: 1.6s;">
+                                <label for="message" class="block text-sm font-medium text-ket-text mb-2">What can we help you achieve?</label>
+                                <textarea id="message" name="message" rows="4" placeholder="Describe your challenge or project goals..."
+                                    class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:border-ket-accent focus:ring-1 focus:ring-ket-accent outline-none transition duration-200 resize-none"></textarea>
+                            </div>
+
+                            <div class="anim-slide-up" style="animation-delay: 1.8s;">
+                                <!-- Submit Button -->
+                                <button type="submit" class="w-full bg-ket-secondary text-white font-bold py-3 rounded-lg shadow-lg hover:bg-ket-secondary/80 transition duration-300 transform hover:scale-[1.01]">
+                                    Send Transformation Request &rarr;
+                                </button>
+                                <!-- Form Submission Message Placeholder -->
+                                <div id="form-message" class="mt-4 text-center text-sm text-ket-text opacity-0 transition-opacity duration-300"></div>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+
+                <!-- Footer/Copyright Component -->
+                <div class="mt-12 text-center pt-8 border-t border-gray-700/50">
+                    <p class="text-sm text-ket-text">&copy; 2025 Ket-Verse Global Consulting. All rights reserved. | <a href="#" class="hover:text-ket-accent transition duration-200">Privacy Policy</a></p>
+                </div>
+
+            </div>
+        </section>
+
+
+    </main>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const header = document.querySelector('header');
+            const sections = document.querySelectorAll('.full-page-section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+            const scrollContainer = document.getElementById('scroll-container');
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIconOpen = document.getElementById('menu-icon-open');
+            const menuIconClose = document.getElementById('menu-icon-close');
+            const THROTTLE_DELAY = 1000; // Time in ms to wait between scroll snaps
+            
+            let isMenuOpen = false;
+            let lastScrollTop = 0;
+            const HEADER_HEIGHT = 64; // Header height in pixels (h-16 = 64px)
+
+            // --- Mobile Menu Toggle Logic ---
+            const toggleMobileMenu = () => {
+                isMenuOpen = !isMenuOpen;
+                if (isMenuOpen) {
+                    mobileMenu.classList.add('open');
+                    menuIconOpen.classList.add('hidden');
+                    menuIconClose.classList.remove('hidden');
+                    // Prevent background scrolling when menu is open
+                    document.body.style.overflow = 'hidden';
+                    scrollContainer.style.overflowY = 'hidden';
+
+                } else {
+                    mobileMenu.classList.remove('open');
+                    menuIconOpen.classList.remove('hidden');
+                    menuIconClose.classList.add('hidden');
+                    // Restore background scrolling
+                    document.body.style.overflow = '';
+                    scrollContainer.style.overflowY = 'scroll';
+                }
+            };
+
+            menuToggle.addEventListener('click', toggleMobileMenu);
+
+            // --- Smart Header Visibility Logic ---
+            const handleHeaderVisibility = () => {
+                // st is the current scroll position of the custom scroll container
+                const st = scrollContainer.scrollTop; 
+
+                // 1. If at the very top (or within the header's height of the top), always show header.
+                if (st <= HEADER_HEIGHT) {
+                    header.classList.remove('header-hidden');
+                } 
+                // 2. If scrolling down and past the header threshold (st > lastScrollTop)
+                else if (st > lastScrollTop) {
+                    header.classList.add('header-hidden');
+                } 
+                // 3. If scrolling up (st < lastScrollTop)
+                else {
+                    header.classList.remove('header-hidden');
+                }
+
+                // Update last scroll position for the next event
+                lastScrollTop = st <= 0 ? 0 : st;
+            };
+
+
+            // --- Advanced Scrolling 1: Section Snapping (Custom Scroll Logic) ---
+            let isScrolling = false;
+            let currentSectionIndex = 0;
+
+            const updateActiveSection = () => {
+                const centerY = window.innerHeight / 2;
+                let closestIndex = 0;
+                let minDistance = Infinity;
+
+                sections.forEach((section, index) => {
+                    const rect = section.getBoundingClientRect();
+                    // Distance from the section top to the center of the viewport
+                    const distance = Math.abs(rect.top - centerY);
+                    
+                    if (distance < minDistance) {
+                        minDistance = distance;
+                        closestIndex = index;
+                    }
+                });
+                
+                currentSectionIndex = closestIndex;
+                updateNav(sections[currentSectionIndex].id);
+            };
+
+            const snapToSection = (index) => {
+                // Ensure index is within bounds of the now 6 sections
+                if (isScrolling || index < 0 || index >= sections.length) return;
+
+                isScrolling = true;
+                currentSectionIndex = index;
+                
+                const targetId = sections[index].id;
+                document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+
+                // Re-enable scrolling after a delay
+                setTimeout(() => {
+                    isScrolling = false;
+                }, THROTTLE_DELAY);
+            };
+
+
+            const handleWheel = (event) => {
+                // Only allow snapping on desktop, disable on touch devices/mobile to allow natural scroll
+                if (window.innerWidth < 768) return; 
+
+                if (isScrolling) {
+                    event.preventDefault();
+                    return;
+                }
+                
+                // Determine direction
+                let newIndex = currentSectionIndex;
+                if (event.deltaY > 0) {
+                    newIndex++; // Scroll Down
+                } else if (event.deltaY < 0) {
+                    newIndex--; // Scroll Up
+                }
+
+                if (newIndex !== currentSectionIndex) {
+                    event.preventDefault(); // Stop default scroll
+                    snapToSection(newIndex);
+                }
+            };
+
+            // Using event delegation for navigation links (Desktop)
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = e.target.getAttribute('href').substring(1);
+                    const targetIndex = Array.from(sections).findIndex(section => section.id === targetId);
+                    snapToSection(targetIndex);
+                });
+            });
+            
+            // Using event delegation for navigation links (Mobile)
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    toggleMobileMenu(); // Close menu after selection
+                    const targetId = e.target.getAttribute('href').substring(1);
+                    const targetIndex = Array.from(sections).findIndex(section => section.id === targetId);
+                    // Use a slightly shorter delay for mobile snapping/scroll
+                    setTimeout(() => snapToSection(targetIndex), 50); 
+                });
+            });
+
+
+            // Add smooth scrolling functionality to the wheel event
+            window.addEventListener('wheel', handleWheel, { passive: false });
+
+            
+            // --- Advanced Animation 1: Component Entrance (Intersection Observer) ---
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.3 // Trigger when 30% of the section is visible
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Activate animations for elements in the intersecting section (Staggered Entrance)
+                        entry.target.querySelectorAll('.anim-slide-up').forEach((el, index) => {
+                            el.classList.add('active');
+                            el.style.transitionDelay = `${index * 0.15}s`;
+                        });
+                        
+                        // Update the active nav link for general scroll tracking
+                        updateNav(entry.target.id);
+
+                    } else {
+                        // Optional: remove 'active' when section leaves viewport
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => observer.observe(section));
+
+            // Function to update active navigation link
+            const updateNav = (activeId) => {
+                // Update desktop links
+                navLinks.forEach(link => {
+                    link.classList.remove('text-ket-accent');
+                    link.classList.add('text-white');
+                    if (link.getAttribute('href') === `#${activeId}`) {
+                        link.classList.add('text-ket-accent');
+                        link.classList.remove('text-white');
+                    }
+                });
+                // Update mobile links
+                 mobileNavLinks.forEach(link => {
+                    link.classList.remove('text-ket-accent');
+                    link.classList.add('text-white');
+                    if (link.getAttribute('href') === `#${activeId}`) {
+                        link.classList.add('text-ket-accent');
+                        link.classList.remove('text-white');
+                    }
+                });
+            }
+
+            // --- Advanced Animation 5: Scroll Depth for Text (on regular scroll) ---
+            const parallaxElements = document.querySelectorAll('.parallax-text');
+            
+            function applyParallax() {
+                // Check if parallax elements exist
+                if (parallaxElements.length === 0) return;
+
+                const scrollY = scrollContainer.scrollTop; // Use container scroll position
+                
+                parallaxElements.forEach(element => {
+                    const depth = parseFloat(element.getAttribute('data-depth'));
+                    const rect = element.getBoundingClientRect();
+                    // Calculate element center relative to the full document/scroll container
+                    const elementCenter = scrollY + rect.top + rect.height / 2;
+                    const centerOfScreen = scrollY + window.innerHeight / 2;
+                    const offset = (centerOfScreen - elementCenter) * 0.1; 
+                    
+                    // Apply translation based on depth
+                    element.style.transform = `translateY(${offset * depth}px)`;
+                });
+            }
+
+            // --- Form Submission Logic (Placeholder) ---
+            const contactForm = document.querySelector('#contact form');
+            const formMessage = document.getElementById('form-message');
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    // Basic Form Validation (not exhaustive)
+                    const name = document.getElementById('name').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const message = document.getElementById('message').value.trim();
+
+                    if (!name || !email || !message) {
+                        formMessage.textContent = "Please fill in all required fields.";
+                        formMessage.classList.remove('text-ket-accent', 'opacity-0');
+                        formMessage.classList.add('text-ket-secondary', 'opacity-100');
+                        return;
+                    }
+
+                    // Simulate API submission delay
+                    formMessage.textContent = "Sending request...";
+                    formMessage.classList.remove('text-ket-secondary', 'opacity-0');
+                    formMessage.classList.add('text-ket-accent', 'opacity-100');
+
+                    setTimeout(() => {
+                        // Success message
+                        formMessage.textContent = "Thank you! Your request has been forwarded to our Sales Team. We will connect with you shortly.";
+                        formMessage.classList.remove('text-ket-secondary');
+                        formMessage.classList.add('text-ket-accent');
+                        
+                        // Clear the form
+                        contactForm.reset();
+                    }, 1500); 
+                });
+            }
+
+
+            // General scroll listener for parallax and position update
+            scrollContainer.addEventListener('scroll', () => {
+                applyParallax();
+                if (!isScrolling) {
+                    updateActiveSection();
+                }
+                // New: Handle header visibility on scroll
+                handleHeaderVisibility(); 
+            });
+
+            // Initial setup
+            window.scrollTo(0, 0);
+            updateActiveSection();
+            
+        });
+    </script>
+
+</body>
+</html>
