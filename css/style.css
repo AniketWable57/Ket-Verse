@@ -1038,6 +1038,7 @@ body {
     border: 1px solid var(--ket-dark);
     transition: all var(--transition-normal);
     will-change: transform;
+    padding:15px;
 }
 
 @media (min-width: 768px) {
